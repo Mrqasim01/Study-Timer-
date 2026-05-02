@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro Study Timer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!--  <div id="timer-message"><h2>Please select a timer before starting</h2></div>-->
+    
+    <br>
+
+    <div class="container">
+        <div class="timer">
+            <h1>⏰ Pomodoro Study Timer</h1>
+
+            <div class="button-container">
+                <button class="button" id="pomodoro-session"><h2>Pomodoro</h2></button>
+                <button class="button" id="long-break"><h2>Long Break</h2></button>
+                <button class="button" id="short-break"><h2>Short Break</h2></button>
+            </div>
+
+            <div class="custom-timer-form">
+                <label for="custom-minutes">Custom minutes:</label>
+                <input id="custom-minutes" type="number" min="1" max="180" placeholder="Enter minutes" />
+                <button id="set-custom">Set Timer</button>
+            </div>
+
+            <main>
+                <div class="pomodoro">
+                    <div id="pomodoro-timer" class="timer-display" data-duration="25.00" data-display="25:00"></div>
+
+                    <div id="short-timer" class="timer-display" data-duration="5.00" data-display="5:00"></div>
+
+                    <div id="long-timer" class="timer-display" data-duration="10.00" data-display="10:00"></div>
+                    <div id="custom-timer" class="timer-display" data-duration="0.00" data-display="00:00" style="display:none;"></div>
+                </div>
+            </main>
+
+            <div id="timer-message" class="timer-message" style="display:none;"></div>
+
+            <div class="buttons">
+                <button id="start">START</button>
+                <button id="stop">STOP</button>
+            </div>
+        </div>
+        <footer><b><h1>Developed by Qasim Ali</h1></b></footer>
+    </div>
+
+    
+
+    <!-- JS -->
+    <script src="script.js"></script>
+</body>
+
+</html>

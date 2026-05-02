@@ -1,0 +1,350 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap');
+
+/* --- General Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background-color: #5803b2; /* Deep space blue */
+    color: #d3d3d3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* --- Main Container --- */
+.container {
+    text-align: center;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.timer {
+    display: inline-block;
+    padding: 20px;
+    width: 100%;
+    max-width: 1000px; /* Increased for Big Size */
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    color: #100101;
+    text-shadow: 0 0 10px rgba(215, 224, 255, 0.3);
+}
+
+/* --- Mode Switcher (Top Buttons) --- */
+.button-container {
+    background: #03104f34;
+    padding: 30px;
+    border-radius: 80px;
+    display: inline-flex;
+    justify-content: center;
+    margin-bottom: 4rem;
+    box-shadow: inset 5px 5px 10px #2f3461, inset -5px -5px 10px #40b5a7;
+}
+
+.custom-timer-form {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.custom-timer-form label {
+    color: #fff;
+    font-weight: 600;
+    margin-right: 0.5rem;
+}
+
+.custom-timer-form input {
+    width: 130px;
+    padding: 14px 18px;
+    border-radius: 20px;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    color: #100101;
+}
+
+.custom-timer-form button {
+    background: #219a52;
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    padding: 14px 24px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: background 0.2s ease;
+}
+
+.custom-timer-form button:hover {
+    background: #1b7f45;
+}
+
+.button {
+    background-color: transparent;
+    color: #646a8e;
+    border: none;
+    border-radius: 50px;
+    padding: 15px 30px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.button.active {
+    background-color: #f1f0f0; /* Coral Red accent */
+    color: #000505;
+    box-shadow: 0 0 20px rgba(248, 112, 112, 0.4);
+}
+
+/* --- THE BIG CIRCULAR DISPLAY --- */
+main {
+    width: 35rem; /* Increased size significantly */
+    height: 35rem;
+    border-radius: 50%;
+    margin: 0 auto;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Outer Neumorphic Ring */
+    background: #1e213f;
+    box-shadow: 50px 50px 100px #131529, -50px -50px 100px #292d55;
+}
+
+.pomodoro {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #151932;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    box-shadow: inset 10px 10px 30px #0e1021, inset -10px -10px 30px #1c2244;
+}
+
+/* Realistic Blue Progress Glow */
+.pomodoro::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 12px solid royalblue;
+    border-radius: 50%;
+    width: 95%;
+    height: 95%;
+    box-shadow: 0 0 15px royalblue, inset 0 0 15px royalblue;
+    opacity: 0.6;
+}
+
+/* --- BIG TIME TEXT --- */
+.time {
+    font-size: 8rem !important; /* Huge Size */
+    font-weight: 800;
+    margin: 0;
+    color: #ffffff;
+    letter-spacing: -2px;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+}
+
+.flip-clock {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.flip-card {
+    position: relative;
+    width: 4.2rem;
+    height: 5.4rem;
+    perspective: 1200px;
+}
+
+.flip-card .upper,
+.flip-card .lower,
+.flip-card .flip-upper,
+.flip-card .flip-lower {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    font-weight: 800;
+    color: #fff;
+    backface-visibility: hidden;
+    border-radius: 0.8rem;
+    overflow: hidden;
+}
+
+.flip-card .upper {
+    top: 0;
+    background: linear-gradient(180deg, #3b3f7a 0%, #1d2148 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    z-index: 3;
+}
+
+.flip-card .lower {
+    bottom: 0;
+    background: linear-gradient(180deg, #1d2148 0%, #11142d 100%);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.flip-card .flip-upper,
+.flip-card .flip-lower {
+    transform-style: preserve-3d;
+    transform-origin: bottom;
+    z-index: 2;
+}
+
+.flip-card .flip-upper {
+    top: 0;
+    background: linear-gradient(180deg, #3b3f7a 0%, #1d2148 100%);
+}
+
+.flip-card .flip-lower {
+    top: 50%;
+    background: linear-gradient(180deg, #1d2148 0%, #11142d 100%);
+    transform-origin: top;
+    transform: rotateX(90deg);
+}
+
+.flip-card.flipping .flip-upper {
+    animation: fold 0.5s ease forwards;
+}
+
+.flip-card.flipping .flip-lower {
+    animation: unfold 0.5s ease 0.3s forwards;
+}
+
+@keyframes fold {
+    0% {
+        transform: rotateX(0deg);
+    }
+    100% {
+        transform: rotateX(-90deg);
+    }
+}
+
+@keyframes unfold {
+    0% {
+        transform: rotateX(90deg);
+    }
+    100% {
+        transform: rotateX(0deg);
+    }
+}
+
+.colon {
+    font-size: 4.5rem;
+    font-weight: 800;
+    color: #dcdcf2;
+    line-height: 1;
+    margin: 0 0.2rem;
+}
+
+/* --- ACTION BUTTONS (Start/Stop) --- */
+.buttons {
+    margin-top: 3rem;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+#start, #stop {
+    background: #2e325a;
+    color: #fff;
+    border: none;
+    border-radius: 15px;
+    padding: 20px 50px;
+    font-size: 1.5rem;
+    font-weight: 800;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.2s ease;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+#start {
+    border-bottom: 5px solid #219a52;
+}
+
+#start:hover {
+    background-color: #219a52;
+    transform: translateY(-3px);
+}
+
+.timer-message {
+    margin: 1rem auto 0;
+    color: #fff;
+    background: #f14d4d;
+    padding: 0.9rem 1.2rem;
+    border-radius: 20px;
+    display: inline-block;
+    font-weight: 700;
+}
+
+#stop {
+    border-bottom: 5px solid #f87070;
+}
+
+#stop:hover {
+    background-color: #f87070;
+    transform: translateY(-3px);
+}
+
+#start:active, #stop:active {
+    transform: translateY(2px);
+    box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+}
+
+/* --- Error Message --- 
+#timer-message {
+    position: center;
+    top: 20px;
+    background-color: #f87070;
+    color: white;
+    padding: 1rem 2rem;
+    font-weight: bold;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(248, 112, 112, 0.3);
+    z-index: 100;
+}*/
+
+/* --- Responsiveness --- */
+@media screen and (max-width: 600px) {
+    main {
+        width: 20rem;
+        height: 20rem;
+    }
+    .time {
+        font-size: 4rem !important;
+    }
+    .button-container {
+        transform: scale(0.8);
+    }
+}
